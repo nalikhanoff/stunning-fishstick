@@ -13,7 +13,7 @@ export class Transaction {
   accountFromId!: number | null;
   @Field(() => Int, { nullable: true })
   accountToId!: number | null;
-  @Field()
+  @Field(() => String, { description: 'unique for each operation' })
   idempotencyKey!: string;
   @Field()
   createdAt!: Date;
@@ -25,7 +25,7 @@ export class CreateDepositInput {
   accountId!: number;
   @Field(() => Float)
   amount!: number;
-  @Field()
+  @Field(() => String, { description: 'unique for each operation' })
   idempotencyKey!: string;
 }
 
@@ -40,17 +40,21 @@ export class CreateTransferInput {
   accountToId!: number;
   @Field(() => Float)
   amount!: number;
-  @Field()
+  @Field(() => String, { description: 'unique for each operation' })
   idempotencyKey!: string;
 }
 
+const amountSchema = z
+  .number()
+  .transform((value) => Math.round(Number(value) * 100))
+  .pipe(z.int32().positive());
+
+const idempotencyKeySchema = z.string().min(1).max(128);
+
 export const depositSchema = z.object({
-  accountId: z.int().positive(),
-  amount: z
-    .number()
-    .transform((value) => Math.round(Number(value) * 100))
-    .pipe(z.number().int().positive()),
-  idempotencyKey: z.string().min(1).max(128),
+  accountId: z.int32().positive(),
+  amount: amountSchema,
+  idempotencyKey: idempotencyKeySchema,
 });
 
 export type DepositRequest = z.infer<typeof depositSchema>;
@@ -60,13 +64,10 @@ export type WithdrawRequest = DepositRequest;
 
 export const transferSchema = z
   .object({
-    accountFromId: z.int().positive(),
-    accountToId: z.int().positive(),
-    amount: z
-      .number()
-      .transform((value) => Math.round(Number(value) * 100))
-      .pipe(z.number().int().positive()),
-    idempotencyKey: z.string().min(1).max(128),
+    accountFromId: z.int32().positive(),
+    accountToId: z.int32().positive(),
+    amount: amountSchema,
+    idempotencyKey: idempotencyKeySchema,
   })
   .refine((input) => input.accountFromId !== input.accountToId, {
     message: 'Cannot transfer to the same account',

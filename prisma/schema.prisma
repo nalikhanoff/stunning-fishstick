@@ -31,11 +31,14 @@ model Transaction {
   accountFromId  Int?              @map("account_from")
   accountToId    Int?              @map("account_to")
   amountMinor    Int               @map("amount_minor")
+  parentId       Int?              @map("parent_id")
   idempotencyKey String?           @unique @map("idempotency_key")
   status         TransactionStatus
   createdAt      DateTime          @map("created_at") @db.Timestamptz(3)
   accountFrom    Account?          @relation("from", fields: [accountFromId], references: [id], onUpdate: Restrict, onDelete: Restrict)
   accountTo      Account?          @relation("to", fields: [accountToId], references: [id], onUpdate: Restrict, onDelete: Restrict)
+  parent        Transaction?      @relation("parent", fields: [parentId], references: [id], onUpdate: Restrict, onDelete: Restrict)
+  children      Transaction[]     @relation("parent")
 
   @@map("transactions")
 }

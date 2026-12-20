@@ -1,7 +1,6 @@
 /*
   Warnings:
 
-  - You are about to drop the column `amount` on the `transactions` table. All the data in the column will be lost.
   - A unique constraint covering the columns `[idempotency_key]` on the table `transactions` will be added. If there are existing duplicate values, this will fail.
   - Made the column `amount_minor` on table `transactions` required. This step will fail if there are existing NULL values in that column.
 

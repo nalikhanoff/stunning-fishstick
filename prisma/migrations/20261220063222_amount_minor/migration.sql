@@ -1,7 +1,6 @@
 /*
   Warnings:
 
-  - You are about to drop the column `parent_id` on the `transactions` table. All the data in the column will be lost.
   - A unique constraint covering the columns `[name]` on the table `users` will be added. If there are existing duplicate values, this will fail.
 
 */
@@ -9,8 +8,7 @@
 ALTER TABLE "transactions" DROP CONSTRAINT "transactions_parent_id_fkey";
 
 -- AlterTable
-ALTER TABLE "transactions" DROP COLUMN "parent_id",
-ADD COLUMN     "amount_minor" INTEGER;
+ALTER TABLE "transactions" ADD COLUMN     "amount_minor" INTEGER;
 
 -- Fill column
 UPDATE transactions SET amount_minor = round(amount::numeric * 100);
@@ -21,3 +19,6 @@ ALTER TABLE "accounts" ADD CONSTRAINT "accounts_currency_check" CHECK (currency 
 
 -- CreateIndex
 CREATE UNIQUE INDEX "users_name_key" ON "users"("name");
+
+-- AddForeignKey
+ALTER TABLE "transactions" ADD CONSTRAINT "transactions_parent_id_fkey" FOREIGN KEY ("parent_id") REFERENCES "transactions"("id") ON DELETE RESTRICT ON UPDATE RESTRICT;

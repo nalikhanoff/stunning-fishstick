@@ -7,6 +7,8 @@ export class Transaction {
   id!: number;
   @Field(() => Float)
   amount!: number;
+  @Field()
+  status!: string;
   @Field(() => Int, { nullable: true })
   accountFromId!: number | null;
   @Field(() => Int, { nullable: true })
@@ -27,6 +29,9 @@ export class CreateDepositInput {
   idempotencyKey!: string;
 }
 
+@InputType()
+export class CreateWithdrawInput extends CreateDepositInput {}
+
 export const depositSchema = z.object({
   accountId: z.int().positive(),
   amount: z
@@ -37,3 +42,6 @@ export const depositSchema = z.object({
 });
 
 export type DepositRequest = z.infer<typeof depositSchema>;
+
+export const withdrawSchema = depositSchema;
+export type WithdrawRequest = DepositRequest;

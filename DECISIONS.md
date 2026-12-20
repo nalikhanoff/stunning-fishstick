@@ -24,7 +24,11 @@ handled it -->
 
 ## Balance and available
 
-Баланс скорее всего буду вычитывать из транзакции, как и available (balance - incoming hold amounts).
+Баланс скорее всего буду вычитывать из транзакции, как и available.
+
+Balance = all incoming in COMPLETED status - all outgoing in COMPLETED status.
+
+Available = all incoming in COMPLETED status - all outgoing in COMPLETED AND HELD statuses.
 
 <!-- OWNER: which transactions count towards balance and towards available
 (statuses, holds, parent_id), with an example from the data -->

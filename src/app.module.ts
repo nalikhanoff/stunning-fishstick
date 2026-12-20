@@ -10,6 +10,7 @@ import { AppResolver } from './app.resolver.js';
 import { AccountModule } from './modules/account/account.module.js';
 import { PrismaModule } from './prisma/prisma.module.js';
 import { ModuleError } from './common/errors/module-error.js';
+import { UserModule } from './modules/user/user.module.js';
 
 const logger = new Logger();
 
@@ -49,6 +50,7 @@ const logger = new Logger();
     }),
     PrismaModule,
     AccountModule,
+    UserModule,
   ],
   providers: [AppResolver],
 })

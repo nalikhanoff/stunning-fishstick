@@ -7,6 +7,38 @@ query {
     ping
 }
 
+
+### Balance and monthly stats of user
+POST http://localhost:3000/graphql
+Content-Type: application/json
+X-REQUEST-TYPE: GraphQL
+
+query User($name: String!) {
+  user(name: $name) {
+    name
+    accounts {
+      currency
+      balance
+      available
+      transactions {
+        amount
+        createdAt
+      }
+    }
+    monthlyStats {
+      month
+      currency
+      income
+      expense
+      count
+    }
+  }
+}
+
+{
+  "name": "Alice"
+}
+
 ### Top up: send twice with the same key, the balance changes once
 POST http://localhost:3000/graphql
 Content-Type: application/json

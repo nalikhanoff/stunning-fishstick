@@ -55,6 +55,8 @@ Chosen: _not decided yet_
 
 В transfer при блокировке отсортировал по id, так как есть вероятность дедлока.
 
+В запросе Query.user данные получил внутри транзакции с уровнем изоляции Repeatable Read, потому что Призма связанные вложения (accounts, outgoing, incoming) получает отдельными запросами, а Repeatable Read дает только один снимок данных во время транзакции и данные будут согласованными.
+
 <!-- OWNER: what stops two concurrent withdrawals or transfers from
 overdrawing an account when the app runs in two replicas -->
 

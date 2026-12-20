@@ -35,7 +35,7 @@ export class UserService {
           heldMinor -= amount;
 
           transactions.push({
-            amount,
+            amount: amount / 100,
             createdAt: transaction.createdAt,
           });
           return;

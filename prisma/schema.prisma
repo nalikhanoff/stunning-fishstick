@@ -1,6 +1,7 @@
 generator client {
-  provider = "prisma-client"
-  output   = "../src/generated/prisma"
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  importFileExtension = "js"
 }
 
 datasource db {
@@ -37,8 +38,8 @@ model Transaction {
   createdAt      DateTime          @map("created_at") @db.Timestamptz(3)
   accountFrom    Account?          @relation("from", fields: [accountFromId], references: [id], onUpdate: Restrict, onDelete: Restrict)
   accountTo      Account?          @relation("to", fields: [accountToId], references: [id], onUpdate: Restrict, onDelete: Restrict)
-  parent        Transaction?      @relation("parent", fields: [parentId], references: [id], onUpdate: Restrict, onDelete: Restrict)
-  children      Transaction[]     @relation("parent")
+  parent         Transaction?      @relation("parent", fields: [parentId], references: [id], onUpdate: Restrict, onDelete: Restrict)
+  children       Transaction[]     @relation("parent")
 
   @@map("transactions")
 }

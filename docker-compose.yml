@@ -12,14 +12,27 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
+    
+  migrate:
+    build: 
+      context: .
+      target: build
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/postgres
+    command: sh -c "npx prisma migrate deploy"
+    depends_on:
+      db:
+        condition: service_healthy
 
   app:
     build: .
     environment:
       DATABASE_URL: postgresql://postgres:postgres@db:5432/postgres
+    deploy:
+      replicas: 2
     depends_on:
-      db:
-        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
 
   nginx:
     image: nginx:alpine

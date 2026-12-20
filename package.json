@@ -14,7 +14,10 @@
     "start:dev": "nest start --watch",
     "start:debug": "nest start --debug --watch",
     "start:prod": "node dist/main",
-    "lint": "eslint \"src/**/*.ts\" prisma.config.ts --fix"
+    "lint": "eslint \"src/**/*.ts\" prisma.config.ts --fix",
+    "prisma:generate": "prisma generate",
+    "migration:generate": "prisma migrate dev --create-only",
+    "migration:run": "prisma migrate deploy"
   },
   "dependencies": {
     "@apollo/server": "^5.5.3",

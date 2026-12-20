@@ -6,7 +6,7 @@ Why this project is built the way it is, in the owner's own words. Each
 
 ## Money type
 
-Chosen: `amount` is `Float` / `DOUBLE PRECISION`.
+Chosen: `amountMinor` is `Int` and `amount` is calculated from `amountMinor`.
 
 <!-- OWNER: which type you store and return amounts as, and why; what the
 README output would look like with the other option -->

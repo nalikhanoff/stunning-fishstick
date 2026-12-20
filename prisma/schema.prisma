@@ -9,7 +9,7 @@ datasource db {
 
 model User {
   id       Int       @id @default(autoincrement())
-  name     String
+  name     String    @unique @db.Text
   accounts Account[]
 
   @@map("users")
@@ -30,14 +30,11 @@ model Transaction {
   id            Int               @id @default(autoincrement())
   accountFromId Int?              @map("account_from")
   accountToId   Int?              @map("account_to")
-  amount        Float
+  amountMinor   Int               @map("amount_minor")
   status        TransactionStatus
-  parentId      Int?              @map("parent_id")
   createdAt     DateTime          @map("created_at") @db.Timestamptz(3)
   accountFrom   Account?          @relation("from", fields: [accountFromId], references: [id])
   accountTo     Account?          @relation("to", fields: [accountToId], references: [id])
-  parent        Transaction?      @relation("parent", fields: [parentId], references: [id])
-  children      Transaction[]     @relation("parent")
 
   @@map("transactions")
 }

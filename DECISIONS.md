@@ -28,7 +28,9 @@ handled it -->
 
 Balance = all incoming in COMPLETED status - all outgoing in COMPLETED status.
 
-Available = all incoming in COMPLETED status - all outgoing in COMPLETED AND HELD statuses.
+Available = all incoming in COMPLETED status - all outgoing in COMPLETED - outgoing HELD withоut child transactions.
+
+Я в начале удалил parent_id колонку, но потом вернул, так как они связаны уже с другими логиками как refund или chargeback и мне не стоило эту колонку трогать.
 
 <!-- OWNER: which transactions count towards balance and towards available
 (statuses, holds, parent_id), with an example from the data -->
@@ -50,6 +52,8 @@ accounts in different currencies -->
 Chosen: _not decided yet_
 
 Буду использовать pessimistic lock и запрашивать уникальный ключ идемпотентности на каждый запрос.
+
+В transfer при блокировке отсортировал по id, так как есть вероятность дедлока.
 
 <!-- OWNER: what stops two concurrent withdrawals or transfers from
 overdrawing an account when the app runs in two replicas -->

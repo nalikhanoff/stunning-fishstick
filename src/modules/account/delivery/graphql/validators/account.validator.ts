@@ -32,6 +32,18 @@ export class CreateDepositInput {
 @InputType()
 export class CreateWithdrawInput extends CreateDepositInput {}
 
+@InputType()
+export class CreateTransferInput {
+  @Field(() => Int)
+  accountFromId!: number;
+  @Field(() => Int)
+  accountToId!: number;
+  @Field(() => Float)
+  amount!: number;
+  @Field()
+  idempotencyKey!: string;
+}
+
 export const depositSchema = z.object({
   accountId: z.int().positive(),
   amount: z
@@ -45,3 +57,20 @@ export type DepositRequest = z.infer<typeof depositSchema>;
 
 export const withdrawSchema = depositSchema;
 export type WithdrawRequest = DepositRequest;
+
+export const transferSchema = z
+  .object({
+    accountFromId: z.int().positive(),
+    accountToId: z.int().positive(),
+    amount: z
+      .number()
+      .transform((value) => Math.round(Number(value) * 100))
+      .pipe(z.number().int().positive()),
+    idempotencyKey: z.string().min(1).max(128),
+  })
+  .refine((input) => input.accountFromId !== input.accountToId, {
+    message: 'Cannot transfer to the same account',
+    path: ['accountToId'],
+  });
+
+export type TransferRequest = z.infer<typeof transferSchema>;

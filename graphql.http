@@ -47,6 +47,29 @@ mutation withdraw($input: CreateWithdrawInput!) {
   "input": {
     "accountId": 101,
     "amount": 50.00,
+    "idempotencyKey": "manual-topup-3"
+  }
+}
+
+### transfer
+POST http://localhost:3000/graphql
+Content-Type: application/json
+X-REQUEST-TYPE: GraphQL
+
+mutation transfer($input: CreateTransferInput!) {
+  transfer(input: $input) {
+    id
+    amount
+    accountToId
+    createdAt
+  }
+}
+
+{
+  "input": {
+    "accountToId": 101,
+    "accountFromId": 102,
+    "amount": 40.00,
     "idempotencyKey": "manual-topup-2"
   }
 }

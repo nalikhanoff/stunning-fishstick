@@ -14,7 +14,9 @@ README output would look like with the other option -->
 
 ## Primary keys and seed data
 
-Chosen: `SERIAL` ids.
+Chosen: `INT GENERATED ALWAYS AS IDENTITY` ids.
+
+Так проще. В реальном мире скорее всего выбрал бы uuid v7, так как он в страницах заполняется равномерно и не раздувает размер индекса
 
 <!-- OWNER: what happens on the first insert after the seed, and how you
 handled it -->
@@ -22,13 +24,15 @@ handled it -->
 
 ## Balance and available
 
-Chosen: _not decided yet_
+Баланс скорее всего буду вычитывать из транзакции, как и available (balance - incoming hold amounts).
 
 <!-- OWNER: which transactions count towards balance and towards available
 (statuses, holds, parent_id), with an example from the data -->
 
 
 ## Monthly stats
+
+Так, тайм зона будет utc, для разных валют просчитаю для разных валют и укажу валюту.
 
 Chosen: _not decided yet_
 
@@ -41,6 +45,8 @@ accounts in different currencies -->
 
 Chosen: _not decided yet_
 
+Буду использовать pessimistic lock и запрашивать уникальный ключ идемпотентности на каждый запрос.
+
 <!-- OWNER: what stops two concurrent withdrawals or transfers from
 overdrawing an account when the app runs in two replicas -->
 
@@ -48,6 +54,8 @@ overdrawing an account when the app runs in two replicas -->
 ## Nested data in GraphQL
 
 Chosen: _not decided yet_
+
+Буду делать один большой запрос с инклюдами аккаунта и транзакции и в коде буду высчитывать. Так проще и в требованиях не сказано что нужно оптимизировать, но в реальном мире лучше в базе посчитать available, balance и monthly stats одним или несколькими параллельными запросами и отдавать их чем тянуть все данные как я буду делать сейчас
 
 <!-- OWNER: how user -> accounts -> transactions / monthlyStats are loaded,
 and what queries hit the database for the README query (without
@@ -57,6 +65,8 @@ transactions) -->
 ## Database initialization
 
 Chosen: _not decided yet_
+
+Скорее всего с отдельного контейнера буду запускать миграцию, он стартанет до старта аппы и остановится после того как миграции закончились
 
 <!-- OWNER: how and where migrations run, what happens when two replicas
 start at the same time, and how you would make them run exactly once -->

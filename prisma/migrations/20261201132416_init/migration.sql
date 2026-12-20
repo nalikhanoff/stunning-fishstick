@@ -3,7 +3,7 @@ CREATE TYPE "transaction_status" AS ENUM ('HELD', 'COMPLETED', 'FAILED');
 
 -- CreateTable
 CREATE TABLE "users" (
-    "id" SERIAL NOT NULL,
+    "id" INT GENERATED ALWAYS AS IDENTITY NOT NULL,
     "name" TEXT NOT NULL,
 
     CONSTRAINT "users_pkey" PRIMARY KEY ("id")
@@ -11,7 +11,7 @@ CREATE TABLE "users" (
 
 -- CreateTable
 CREATE TABLE "accounts" (
-    "id" SERIAL NOT NULL,
+    "id" INT GENERATED ALWAYS AS IDENTITY NOT NULL,
     "user_id" INTEGER NOT NULL,
     "currency" CHAR(3) NOT NULL,
 
@@ -20,7 +20,7 @@ CREATE TABLE "accounts" (
 
 -- CreateTable
 CREATE TABLE "transactions" (
-    "id" SERIAL NOT NULL,
+    "id" INT GENERATED ALWAYS AS IDENTITY NOT NULL,
     "account_from" INTEGER,
     "account_to" INTEGER,
     "amount" DOUBLE PRECISION NOT NULL,

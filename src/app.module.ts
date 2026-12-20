@@ -3,6 +3,7 @@ import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
 import { Module } from '@nestjs/common';
 import { GraphQLModule } from '@nestjs/graphql';
 import { AppResolver } from './app.resolver.js';
+import { AccountModule } from './modules/account/account.module.js';
 import { PrismaModule } from './prisma/prisma.module.js';
 
 @Module({
@@ -14,6 +15,7 @@ import { PrismaModule } from './prisma/prisma.module.js';
       plugins: [ApolloServerPluginLandingPageLocalDefault()],
     }),
     PrismaModule,
+    AccountModule,
   ],
   providers: [AppResolver],
 })

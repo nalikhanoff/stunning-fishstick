@@ -19,7 +19,7 @@ model Account {
   id       Int           @id @default(autoincrement())
   userId   Int           @map("user_id")
   currency String        @db.Char(3)
-  user     User          @relation(fields: [userId], references: [id])
+  user     User          @relation(fields: [userId], references: [id], onUpdate: Restrict, onDelete: Restrict)
   outgoing Transaction[] @relation("from")
   incoming Transaction[] @relation("to")
 
@@ -27,14 +27,15 @@ model Account {
 }
 
 model Transaction {
-  id            Int               @id @default(autoincrement())
-  accountFromId Int?              @map("account_from")
-  accountToId   Int?              @map("account_to")
-  amountMinor   Int               @map("amount_minor")
-  status        TransactionStatus
-  createdAt     DateTime          @map("created_at") @db.Timestamptz(3)
-  accountFrom   Account?          @relation("from", fields: [accountFromId], references: [id])
-  accountTo     Account?          @relation("to", fields: [accountToId], references: [id])
+  id             Int               @id @default(autoincrement())
+  accountFromId  Int?              @map("account_from")
+  accountToId    Int?              @map("account_to")
+  amountMinor    Int               @map("amount_minor")
+  idempotencyKey String?           @unique @map("idempotency_key")
+  status         TransactionStatus
+  createdAt      DateTime          @map("created_at") @db.Timestamptz(3)
+  accountFrom    Account?          @relation("from", fields: [accountFromId], references: [id], onUpdate: Restrict, onDelete: Restrict)
+  accountTo      Account?          @relation("to", fields: [accountToId], references: [id], onUpdate: Restrict, onDelete: Restrict)
 
   @@map("transactions")
 }
